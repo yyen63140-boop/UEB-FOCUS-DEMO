@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UEB Focus Hub - Timer</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; background-color: #f0f8ff; margin: 0; }
+        .timer-container { background-color: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); text-align: center; }
+        #timer { font-size: 80px; font-weight: bold; color: #4CAF50; margin-bottom: 20px; }
+        button { padding: 12px 30px; font-size: 18px; border: none; border-radius: 8px; cursor: pointer; margin: 5px; color: white; }
+        #startButton { background-color: #4CAF50; }
+        #stopButton { background-color: #f44336; display: none; }
+        #leaderboardButton { background-color: #1E90FF; }
+        #message { margin-top: 20px; font-size: 16px; color: #333; }
+        .nav-links a { text-decoration: none; color: #1e90ff; margin: 0 10px; font-size: 14px; }
+        #currentFP { font-size: 20px; color: #FFA500; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+    <div class="timer-container">
+        <h1>UEB Focus Hub 🧠</h1>
+        <div id="currentFP">Tổng FP: 150</div> <p>Chọn Môn Học:</p>
+        <select id="subjectSelect">
+            <option value="Kinh tế Vĩ mô">Kinh tế Vĩ mô</option>
+            <option value="Nguyên lý Kế toán">Nguyên lý Kế toán</option>
+        </select>
+        <div id="timer">25:00</div>
+        <button id="startButton">START (Bắt đầu)</button>
+        <button id="stopButton">STOP (Dừng)</button>
+        <button id="leaderboardButton" onclick="window.location.href='leaderboard.html'">Xem Leaderboard</button>
+        <div id="message">Sẵn sàng cho phiên học Pomodoro 25 phút.</div>
+    </div>
+    
+    <div class="nav-links" style="margin-top: 20px;">
+        <a href="login.html">← Đăng xuất</a>
+    </div>
+
+    <script>
+        let timeRemaining = 5; // Giảm xuống 5 giây để demo nhanh
+        let timerInterval;
+        let totalFP = 150; // Giả lập điểm hiện tại
+        const FP_REWARD = 2; // Thưởng 2 FP
+
+        const timerDisplay = document.getElementById('timer');
+        const startButton = document.getElementById('startButton');
+        const stopButton = document.getElementById('stopButton');
+        const messageDisplay = document.getElementById('message');
+        const fpDisplay = document.getElementById('currentFP');
+
+        function updateDisplay() {
+            const minutes = Math.floor(timeRemaining / 60).toString().padStart(2, '0');
+            const seconds = (timeRemaining % 60).toString().padStart(2, '0');
+            timerDisplay.textContent = `${minutes}:${seconds}`;
+        }
+
+        function stopTimer(completed = false) {
+            clearInterval(timerInterval);
+            startButton.style.display = 'inline-block';
+            stopButton.style.display = 'none';
+            timeRemaining = 5; // Reset
+            updateDisplay();
+
+            if (completed) {
+                // LOGIC CẤP FP SAU KHI SERVER XỬ LÝ
+                totalFP += FP_REWARD;
+                fpDisplay.textContent = `Tổng FP: ${totalFP}`;
+                messageDisplay.textContent = `HOÀN THÀNH XUẤT SẮC! 🎉 Đã nhận +${FP_REWARD} Focus Points! Tổng FP mới: ${totalFP}`;
+                timerDisplay.style.color = '#1E88E5';
+            } else {
+                messageDisplay.textContent = `Phiên học bị dừng. Không có FP được cộng. Hãy thử lại!`;
+                timerDisplay.style.color = '#4CAF50';
+            }
+        }
+
+        function startTimer() {
+            if (timerInterval) return;
+            const selectedSubject = document.getElementById('subjectSelect').value;
+            messageDisplay.textContent = `Bắt đầu học: ${selectedSubject}. Cố gắng giữ tập trung!`;
+            timerDisplay.style.color = '#4CAF50';
+            
+            startButton.style.display = 'none';
+            stopButton.style.display = 'inline-block';
+            
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateDisplay();
+
+                if (timeRemaining <= 0) {
+                    stopTimer(true); // Hoàn thành
+                }
+            }, 1000);
+        }
+
+        startButton.addEventListener('click', startTimer);
+        stopButton.addEventListener('click', () => stopTimer(false));
+        updateDisplay();
+    </script>
+
+</body>
+</html>

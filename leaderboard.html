@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UEB Leaderboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; flex-direction: column; align-items: center; min-height: 100vh; background-color: #f0f8ff; padding-top: 40px; }
+        .leaderboard-container { background-color: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); width: 90%; max-width: 600px; }
+        h1 { color: #1E90FF; text-align: center; margin-bottom: 30px; }
+        .rank-item { display: flex; justify-content: space-between; align-items: center; padding: 15px; border-bottom: 1px solid #eee; }
+        .rank-item:nth-child(1) { background-color: #FFD700; font-weight: bold; border-radius: 5px 5px 0 0; }
+        .rank-item:nth-child(2) { background-color: #C0C0C0; font-weight: bold; }
+        .rank-item:nth-child(3) { background-color: #CD7F32; font-weight: bold; border-radius: 0 0 5px 5px; }
+        .rank-number { font-size: 24px; width: 40px; text-align: center; }
+        .user-info { flex-grow: 1; text-align: left; margin-left: 15px; }
+        .user-name { font-weight: bold; }
+        .user-level { font-size: 12px; color: #555; }
+        .fp-score { font-size: 20px; color: #FFA500; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="leaderboard-container">
+        <h1>🏆 Bảng Xếp Hạng Focus Masters</h1>
+        <div class="rank-item">
+            <div class="rank-number">1</div>
+            <div class="user-info"><div class="user-name">Nguyễn Văn A</div><div class="user-level">Bậc Thầy Tập Trung</div></div>
+            <div class="fp-score">850 FP</div>
+        </div>
+        <div class="rank-item">
+            <div class="rank-number">2</div>
+            <div class="user-info"><div class="user-name">Trần Thị B</div><div class="user-level">Chủ Động</div></div>
+            <div class="fp-score">720 FP</div>
+        </div>
+        <div class="rank-item">
+            <div class="rank-number">3</div>
+            <div class="user-info"><div class="user-name">Lê Đình C</div><div class="user-level">Chủ Động</div></div>
+            <div class="fp-score">680 FP</div>
+        </div>
+        <div class="rank-item">
+            <div class="rank-number">4</div>
+            <div class="user-info"><div class="user-name">Phạm Thu D (Bạn)</div><div class="user-level">Người Bắt Đầu</div></div>
+            <div class="fp-score">150 FP</div>
+        </div>
+        <div class="rank-item">
+            <div class="rank-number">5</div>
+            <div class="user-info"><div class="user-name">Đỗ Minh E</div><div class="user-level">Người Bắt Đầu</div></div>
+            <div class="fp-score">120 FP</div>
+        </div>
+        <a href="index.html" style="display: block; text-align: center; margin-top: 20px;">← Quay lại Focus Timer</a>
+    </div>
+
+</body>
+</html>

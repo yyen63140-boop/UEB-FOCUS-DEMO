@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UEB Focus Hub - Đăng Nhập</title>
+    <style>
+        /* CSS: Thiết kế giao diện */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1e90ff, #4CAF50); /* Màu chuyển sắc năng động */
+            color: #333;
+            margin: 0;
+        }
+        .login-box {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 380px;
+            text-align: center;
+        }
+        h2 {
+            color: #1e90ff;
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box; /* Tính padding vào width */
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: #4CAF50; /* Màu Xanh UEB Focus */
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #3e8e41;
+        }
+        .footer-link {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        .footer-link a {
+            color: #1e90ff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-box">
+        <h2>UEB Focus Hub - Đăng Nhập</h2>
+        <div class="input-group">
+            <label for="username">Mã Sinh Viên / Email</label>
+            <input type="text" id="username" placeholder="V.d: 2205xxxx">
+        </div>
+        <div class="input-group">
+            <label for="password">Mật Khẩu</label>
+            <input type="password" id="password" placeholder="Mật khẩu của bạn">
+        </div>
+        <button onclick="simulateLogin()">Đăng Nhập</button>
+        <p class="footer-link">Bạn chưa có tài khoản? <a href="#">Đăng ký ngay</a></p>
+    </div>
+
+    <script>
+        // JavaScript đơn giản để mô phỏng hành vi
+        function simulateLogin() {
+            const username = document.getElementById('username').value;
+            if (username) {
+                alert('Đăng nhập thành công! Chuyển hướng đến Focus Timer.');
+                // Trong demo thực tế, bạn sẽ dùng window.location.href = 'index.html';
+                // Tạm thời chỉ dùng alert để tránh lỗi nếu không có file index.html
+                window.location.href = 'index.html';
+            } else {
+                alert('Vui lòng nhập Mã Sinh Viên/Email.');
+            }
+        }
+    </script>
+
+</body>
+</html>
